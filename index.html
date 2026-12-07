@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171a35" />
+  <meta name="description" content="Eduplay - học tập như một cuộc phiêu lưu RPG." />
+  <title>Eduplay | Learn, Play, Level Up</title>
+  <link rel="icon" href="assets/coin.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#lobby" data-page="lobby" aria-label="Eduplay Lobby">
+        <span class="brand-mark">E<span>+</span></span>
+        <span class="brand-copy"><strong>EDUPLAY</strong><small>LEARN · PLAY · LEVEL UP</small></span>
+      </a>
+      <div class="sidebar-section-label">MAIN MENU</div>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-item active" data-page="lobby"><span class="nav-icon" data-icon="home"></span><span>Lobby</span><kbd>01</kbd></button>
+        <button class="nav-item" data-page="levels"><span class="nav-icon" data-icon="map"></span><span>Explore levels</span><kbd>02</kbd></button>
+        <button class="nav-item" data-page="multiplayer"><span class="nav-icon" data-icon="users"></span><span>Multiplayer</span><kbd>03</kbd><i class="live-dot"></i></button>
+        <button class="nav-item" data-page="shop"><span class="nav-icon" data-icon="shopping-bag"></span><span>Item shop</span><kbd>04</kbd></button>
+        <button class="nav-item" data-page="inventory"><span class="nav-icon" data-icon="backpack"></span><span>Inventory</span><kbd>05</kbd></button>
+      </nav>
+      <div class="sidebar-section-label secondary-label">YOUR JOURNEY</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="quests"><span class="nav-icon" data-icon="target"></span><span>Quest board</span><kbd>06</kbd></button>
+        <button class="nav-item" data-page="dashboard"><span class="nav-icon" data-icon="chart"></span><span>Learning stats</span><kbd>07</kbd></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon" data-icon="user"></span><span>Player profile</span><kbd>08</kbd></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-streak-card">
+        <div class="streak-mini-top"><img src="assets/streak.svg" alt="Streak" /><span>DAILY STREAK</span></div>
+        <div class="streak-value"><strong id="sideStreak">4</strong><span>days in a row</span></div>
+        <div class="streak-week"><b class="done">M</b><b class="done">T</b><b class="done">W</b><b class="today">T</b><b>F</b><b>S</b><b>S</b></div>
+      </div>
+      <button class="nav-item settings-link" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span>Settings</span></button>
+      <div class="sidebar-footer"><span class="status-pip"></span> DEMO WORLD <span class="version">v0.1</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <div class="breadcrumb"><span>WORLD</span><b>/</b><strong id="currentSection">LOBBY</strong></div>
+        <div class="topbar-actions">
+          <div class="currency-pill coin-pill"><img src="assets/coin.svg" alt="Coin" /><strong id="coinBalance">113</strong><button data-action="earn-coins" title="Demo reward">+</button></div>
+          <div class="currency-pill gem-pill"><img src="assets/diamond.svg" alt="Diamond" /><strong id="diamondBalance">2</strong></div>
+          <button class="top-streak" data-page="quests"><img src="assets/streak.svg" alt="Streak" /><span id="topStreak">4</span></button>
+          <button class="top-avatar" data-page="profile" aria-label="Open profile"><img src="assets/character.webp" alt="Player avatar" /></button>
+        </div>
+      </header>
+      <section class="page-wrap" id="pageContent" aria-live="polite"></section>
+      <footer class="app-footer"><span>EDUPLAY <b>•</b> A SMALL STEP EVERY DAY</span><span>FRONTEND DEMO · PROGRESS SAVED LOCALLY</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-action="close-modal" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
